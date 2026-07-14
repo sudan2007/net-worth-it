@@ -1,15 +1,36 @@
-# Net Worth It 📖
+# Net Worth It
 
-> Is your CTC actually worth it — once your city's rent and food-delivery
-> habit take their cut?
+Is your CTC actually worth it — once your city's rent and food-delivery habit
+take their cut?
 
-A full-stack web app styled like an Indian bank savings passbook — deposit
-slip in, ledger + rubber-stamp verdict out. Built to make the "CTC is
-temporary, purchasing power is permanent" thesis feel tangible, not preachy.
+**Net Worth It** is a full-stack web app that converts a raw Indian tech CTC
+into real, local numbers. It's styled like a bank savings passbook: fill in a
+deposit slip with your offer details, and get back a ledger showing exactly
+where your salary goes, plus a stamped "Metro Trap Score" that tells you how
+much of your take-home your city is quietly eating.
 
-**Stack:** Node.js + Express (backend/API) · vanilla HTML/CSS/JS (frontend, no framework, no build step)
+## Features
 
-## Run it
+- **In-hand salary estimator** — converts annual CTC to monthly take-home
+  using a simplified Indian tax/PF model (new-regime-style slabs, standard
+  deduction, employer PF & gratuity carve-outs)
+- **City-adjusted cost of living** — rent, food-delivery, and essentials
+  scaled per city (Bengaluru, Mumbai, Gurgaon/NCR, Noida, Pune, Hyderabad,
+  Chennai, or a Tier-2/remote baseline)
+- **Metro Trap Score** — the % of your take-home eaten by rent + food,
+  visualized as a color-coded rubber stamp
+- **Real CTC** — your salary re-expressed in Tier-2 purchasing power, so you
+  can compare offers across cities on equal footing
+- **Passbook ledger UI** — a running balance (salary credited → rent, food,
+  essentials debited → closing balance) instead of a generic dashboard
+
+## Tech stack
+
+- **Backend:** Node.js + Express (`server.js`) — exposes `POST /api/calculate`
+  and `GET /api/meta`
+- **Frontend:** vanilla HTML/CSS/JS (`public/`) — no framework, no build step
+
+## Getting started
 
 ```bash
 npm install
@@ -18,36 +39,24 @@ npm start
 
 Then open **http://localhost:3000**.
 
-(`npm run dev` uses `node --watch` for auto-reload while you edit.)
+Use `npm run dev` instead of `npm start` for auto-reload while developing.
 
-## How it works
+## Project structure
 
-- `server.js` — Express API. `POST /api/calculate` takes `{ ctc, city, housing, foodHabit }`
-  and returns take-home salary, city-adjusted rent/food/essentials, a Metro
-  Trap Score (rubber-stamped on the passbook), and a "Real CTC" — what your
-  salary is worth once adjusted to Tier-2 purchasing power.
-  `GET /api/meta` feeds the frontend's dropdowns so they never drift out of
-  sync with the backend's data.
-- `public/` — the passbook UI: a deposit-slip input form, a ledger table with
-  a running balance (salary credited → rent, food, essentials debited →
-  closing balance = real savings), and an SVG rubber-stamp that presses down
-  with your Metro Trap Score once you calculate.
+```
+net-worth-it/
+├── package.json
+├── server.js          # Express API + salary/tax/cost-of-living logic
+└── public/
+    ├── index.html      # Passbook UI markup
+    ├── style.css        # Styling
+    └── script.js         # Frontend logic (fetches API, renders ledger)
+```
 
-The tax/PF math is a simplified, illustrative model (new-regime-style slabs,
-standard deduction, employer PF/gratuity carve-outs) — built to be
-*directionally honest* for a portfolio project, not a replacement for a CA.
+## Disclaimer
 
-## Extending it
+The tax/PF math is a simplified, illustrative model — built to be
+directionally honest for a portfolio project, not a replacement for a CA or
+your actual Form 16.
 
-- Add more cities, or let people type a custom rent instead of using the index
-- Persist statements (SQLite/Postgres) and let people flip through past "pages"
-  of their passbook like a real one
-- Swap the simplified tax model for an actual old vs. new regime comparison
-- Deploy it (Render/Railway/Vercel) and link the live demo from your resume
 
-## For your LinkedIn post
-
-Lead with the CTC-vs-purchasing-power line, then screenshot the ledger +
-stamp for a realistic offer (₹24L in Bengaluru is a good one — it stress-tests
-the Metro Trap Score nicely). Close with what building the ledger/stamp UI or
-the payroll math taught you.
