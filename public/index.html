@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Net Worth It — Is Your CTC Actually Worth It?</title>
+<meta name="description" content="CTC is temporary, purchasing power is permanent. Know what your offer letter doesn't tell you.A passbook-style calculator that shows what your Indian tech salary is really worth after rent and food-delivery habits." />
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Courier+Prime:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="page-frame">
+
+  <header class="hero">
+    <div class="brandmark">
+      <span class="brand-glyph">₹</span>
+      <span class="brand-name">Net Worth It</span>
+    </div>
+    <h1>CTC is temporary.<br><span class="accent">Purchasing power</span> is permanent.</h1>
+    <p class="hero-sub">Every offer letter promises a number. Your rent, your Swiggy habit, and your city have other plans. Fill the deposit slip below and let your passbook tell you the truth.</p>
+  </header>
+
+  <main class="layout">
+
+    <!-- DEPOSIT SLIP (input) -->
+    <section class="slip" aria-label="Salary inputs">
+      <div class="slip-header">
+        <span>DEPOSIT SLIP</span>
+        <span class="slip-header-sub">FILL IN BLOCK LETTERS</span>
+      </div>
+
+      <label class="field">
+        <span>Annual CTC (₹)</span>
+        <input type="number" id="ctc" placeholder="e.g. 1800000" min="100000" step="10000" />
+      </label>
+
+      <label class="field">
+        <span>Branch (city)</span>
+        <select id="city"></select>
+      </label>
+
+      <label class="field">
+        <span>Account type (where you'll live)</span>
+        <select id="housing">
+          <option value="pg">PG / single room</option>
+          <option value="shared">Shared flat (per head)</option>
+          <option value="flat1bhk">Solo 1BHK</option>
+          <option value="flat2bhk">2BHK, with family/partner</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Standing instruction (Swiggy/Zomato habit)</span>
+        <select id="foodHabit">
+          <option value="light">Mostly home-cooked</option>
+          <option value="moderate">Mixed — cook some, order some</option>
+          <option value="heavy">Order-in most days</option>
+        </select>
+      </label>
+
+      <button id="calcBtn" class="run-btn">
+        <span>Update passbook</span>
+      </button>
+
+      <p class="disclaimer">Illustrative tax/PF model, not tax advice — built to be directionally honest, not audit-ready.</p>
+    </section>
+
+    <!-- PASSBOOK (output) -->
+    <section class="passbook" id="results" aria-live="polite">
+
+      <div class="passbook-topbar">
+        <span>NET WORTH IT — SAVINGS PASSBOOK</span>
+      </div>
+      <div class="passbook-meta">
+        <div><span class="meta-label">A/C Holder</span><span class="meta-value" id="metaHolder">You</span></div>
+        <div><span class="meta-label">Branch</span><span class="meta-value" id="metaBranch">—</span></div>
+        <div><span class="meta-label">Statement</span><span class="meta-value">Monthly</span></div>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <p>— awaiting first entry —</p>
+        <p class="empty-sub">Fill the deposit slip and update your passbook to see the real numbers.</p>
+      </div>
+
+      <div class="passbook-body" id="resultsBody" hidden>
+
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th>Particulars</th>
+              <th>Debit (₹)</th>
+              <th>Credit (₹)</th>
+              <th>Balance (₹)</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerRows"></tbody>
+        </table>
+
+        <div class="stamp-zone">
+          <svg viewBox="0 0 180 180" class="stamp" id="stampSvg">
+            <path id="stampCirclePath" d="M 90,90 m -68,0 a 68,68 0 1,1 136,0 a 68,68 0 1,1 -136,0" fill="none"/>
+            <circle cx="90" cy="90" r="76" class="stamp-ring-outer" />
+            <circle cx="90" cy="90" r="60" class="stamp-ring-inner" />
+            <text class="stamp-curve-text">
+              <textPath href="#stampCirclePath" startOffset="2%">METRO TRAP SCORE • METRO TRAP SCORE •</textPath>
+            </text>
+            <text x="90" y="98" text-anchor="middle" class="stamp-score" id="stampScore">--</text>
+          </svg>
+
+          <div class="verdict-card" id="verdictCard">
+            <p class="verdict-tag" id="verdictTag">—</p>
+            <p class="verdict-note" id="verdictNote">Fill the slip to get your first statement.</p>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat">
+            <span class="stat-label">In-hand, monthly</span>
+            <span class="stat-value mono" id="statNetMonthly">₹0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Real CTC (Tier-2 equivalent)</span>
+            <span class="stat-value mono" id="statRealCTC">₹0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Monthly savings</span>
+            <span class="stat-value mono" id="statSavings">₹0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Freedom runway / year</span>
+            <span class="stat-value mono" id="statRunway">0 months</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Net Worth It · built with Node.js + Express · numbers are estimates for perspective, not payroll</p>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

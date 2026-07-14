@@ -1,0 +1,16 @@
+{
+  "name": "net-worth-it",
+  "version": "1.0.0",
+  "description": "Net Worth It — is your Indian tech CTC actually worth it once your city's rent and food-delivery habit take their cut? A passbook-style real-value salary calculator.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["ctc", "salary", "india", "cost-of-living", "express", "net-worth-it"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
